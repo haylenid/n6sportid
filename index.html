@@ -241,9 +241,32 @@
   .tab-panel{display:none;}
   .tab-panel.active{display:grid;}
   .card-grid{
-    grid-template-columns:repeat(2, 1fr); gap:20px;
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:20px;
   }
-  @media (max-width:720px){ .card-grid{grid-template-columns:1fr;} }
+  @media (max-width:720px){
+    .card-grid{grid-template-columns:1fr; gap:16px;}
+    .card-grid .card{padding:22px 20px;}
+    .card-grid .card-tag{font-size:11px; line-height:1.3; min-height:0;}
+    .card-grid .card h3{font-size:22px; line-height:1.05; min-height:0; margin-bottom:12px;}
+    .card-grid .price-row{
+      flex-direction:row;
+      align-items:baseline;
+      gap:12px;
+      font-size:13px;
+      line-height:1.35;
+    }
+    .card-grid .price-row .amt{font-size:19px;}
+    .card-grid .card-cta{
+      width:100%;
+      align-self:stretch;
+      margin-top:16px;
+      padding:12px 10px;
+      font-size:13px;
+      text-align:center;
+    }
+  }
 
   .card{
     background:var(--white);
@@ -488,7 +511,7 @@
       <a href="penjelasan-program">Penjelasan</a>
       <a href="rekrutmen-coach">Rekrutmen Coach</a>
       <a href="#faq">Q&amp;A</a>
-      <a href="n6-kerjasama">Kerja Sama</a>
+      <!-- <a href="n6-kerjasama">Kerja Sama</a> -->
     </nav>
     <a class="nav-cta" href="#program">Daftar / Masuk</a>
     <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainMenu">
@@ -547,12 +570,7 @@ cocok juga untuk Anda yang ingin mendapatkan nilai terbaik saat tes.</p>
       <p>Pilih latihan online atau paket program lari yang disesuaikan dengan target dan kebutuhan latihanmu.</p>
     </div>
 
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="online" role="tab" aria-selected="true">Online</button>
-      <button class="tab-btn" data-tab="offline" role="tab" aria-selected="false">Offline</button>
-    </div>
-
-    <div class="tab-panel card-grid active" id="online" role="tabpanel">
+    <div class="card-grid">
       <div class="card">
         <div class="card-tag">ONLINE</div>
         <h3>Run-Start</h3>
@@ -565,26 +583,11 @@ cocok juga untuk Anda yang ingin mendapatkan nilai terbaik saat tes.</p>
         <div class="price-row"><span>1 Bulan</span><span class="amt">Rp800.000</span></div>
         <button type="button" class="card-cta" data-program="private-online">Pilih Program</button>
       </div>
-    </div>
-
-    <div class="tab-panel card-grid" id="offline" role="tabpanel">
-      <div class="card">
-        <div class="card-tag">OFFLINE</div>
-        <h3>Single Session Training</h3>
-        <div class="price-row"><span>1x Pertemuan</span><span class="amt">Rp170.000</span></div>
-        <button type="button" class="card-cta" data-program="single-session">Pilih program</button>
-      </div>
       <div class="card">
         <div class="card-tag">OFFLINE · GROUP</div>
-        <h3>Running Class Level 1</h3>
+        <h3>Running Class</h3>
         <div class="price-row"><span>8x Pertemuan · 4 Minggu</span><span class="amt">Rp250.000</span></div>
-        <button type="button" class="card-cta" data-program="running-class-level-1">Pilih program</button>
-      </div>
-      <div class="card">
-        <div class="card-tag">OFFLINE · GROUP</div>
-        <h3>Running Class Level 2</h3>
-        <div class="price-row"><span>8x Pertemuan · 4 Minggu</span><span class="amt">Rp520.000</span></div>
-        <button type="button" class="card-cta" data-program="running-class-level-2">Pilih program</button>
+        <button type="button" class="card-cta" data-program="running-class">Pilih program</button>
       </div>
       <div class="card">
         <div class="card-tag">OFFLINE · PRIVATE</div>
@@ -639,15 +642,15 @@ cocok juga untuk Anda yang ingin mendapatkan nilai terbaik saat tes.</p>
     <div class="faq-list">
       <div class="faq-item open">
         <button class="faq-q"><span>Apakah program ini cocok untuk pemula?</span><span class="plus">+</span></button>
-        <div class="faq-a"><p>Cocok. Single Session Training bisa menjadi titik awal, lalu kamu dapat memilih Running Class atau Private Class sesuai kebutuhan latihan.</p></div>
+        <div class="faq-a"><p>Cocok. Kamu dapat memilih Run-Start, Running Class, atau Private Class sesuai kebutuhan dan pengalaman latihanmu.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q"><span>Apa bedanya program online dan offline?</span><span class="plus">+</span></button>
         <div class="faq-a"><p>Online berfokus pada panduan latihan mandiri, sedangkan program offline dilakukan tatap muka bersama coach.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q"><span>Apa bedanya Running Class Level 1 dan Level 2?</span><span class="plus">+</span></button>
-        <div class="faq-a"><p>Level 1 adalah latihan kelompok dengan pendampingan coach. Level 2 menawarkan program custom yang lebih spesifik dan perhatian penuh dari coach. Keduanya berlangsung 2 kali seminggu selama 4 minggu.</p></div>
+        <button class="faq-q"><span>Apa bedanya Running Class dan Private Class?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Running Class adalah latihan kelompok dengan pendampingan coach. Private Class adalah latihan privat untuk 2 orang yang mendapat pendampingan coach secara lebih personal.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q"><span>Apakah bisa upgrade paket di tengah program?</span><span class="plus">+</span></button>
@@ -737,18 +740,6 @@ cocok juga untuk Anda yang ingin mendapatkan nilai terbaik saat tes.</p>
     });
   });
 
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const panels = document.querySelectorAll('.tab-panel');
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
-      panels.forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected','true');
-      document.getElementById(btn.dataset.tab).classList.add('active');
-    });
-  });
-
   document.querySelectorAll('.faq-q').forEach(q => {
     q.addEventListener('click', () => {
       q.parentElement.classList.toggle('open');
@@ -781,24 +772,12 @@ cocok juga untuk Anda yang ingin mendapatkan nilai terbaik saat tes.</p>
       desc: 'Pendampingan online personal selama 1 bulan. Program latihan disesuaikan dengan jadwal, kemampuan, dan target lari masing-masing, dengan pemantauan progres oleh coach.',
       tiers: [{ label: '1 Bulan', price: 'Rp800.000' }]
     },
-    'single-session': {
-      tag: 'OFFLINE',
-      title: 'Single Session Training',
-      desc: 'Satu sesi latihan tatap muka bersama coach.',
-      tiers: [{ label: '1x Pertemuan', price: 'Rp170.000' }]
-    },
-    'running-class-level-1': {
+    'running-class': {
       tag: 'OFFLINE · GROUP',
-      title: 'Running Class Level 1',
+      title: 'Running Class',
       desc: 'Latihan kelompok bersama coach, 2 kali seminggu selama 4 minggu (total 8 pertemuan). Pilih formulir sesuai target latihan Anda.',
       formLinks: true,
       tiers: [{ label: '8x Pertemuan · 2x/minggu selama 4 minggu', price: 'Rp250.000' }]
-    },
-    'running-class-level-2': {
-      tag: 'OFFLINE · GROUP',
-      title: 'Running Class Level 2',
-      desc: 'Latihan kelompok dengan program custom yang lebih spesifik sesuai kebutuhan dan target Anda, serta perhatian penuh dari coach selama 8 pertemuan (2 kali seminggu selama 4 minggu).',
-      tiers: [{ label: '8x Pertemuan · 2x/minggu selama 4 minggu', price: 'Rp520.000' }]
     },
     'private-class-duo': {
       tag: 'OFFLINE · PRIVATE',
